@@ -807,6 +807,27 @@ details.more>summary,details.card>summary,.tpl details>summary{cursor:pointer;fo
 .docprev td,.docprev th{border:1px solid #cfd8d3;padding:5px 7px;font-size:12.5px;vertical-align:top;text-align:left}
 .docprev th{background:#E4FAEE}
 .docprev ul{padding-left:20px}
+
+/* ---- modo ejemplo, inicio de OKRs y formatos de descarga ---- */
+.demobar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;margin:0 0 18px;border-radius:18px;background:light-dark(#FFF7D6,#3A3110);color:light-dark(#4A3B00,#FFE9A0);border:1px solid light-dark(#F2D46B,#6B5A1A)}
+.demobar>span:first-child{display:flex;gap:10px;align-items:flex-start;line-height:1.4}
+.demobar svg{flex:none;margin-top:2px}
+.demobar .muted{color:inherit;opacity:.8}
+.demos{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.demo{display:grid;gap:4px;text-align:left;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--surf);color:inherit;font:inherit;cursor:pointer;min-height:44px}
+.demo:hover,.demo:focus-visible{border-color:var(--emerT)}
+.okstart{padding:clamp(20px,4vw,34px);border-radius:28px;background:light-dark(linear-gradient(135deg,#ECFDF5,#F6FFE0),linear-gradient(135deg,#0B2A1E,#1A2A0B));border:1px solid light-dark(#C7F0DA,#1F4A35)}
+.oksteps{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:s;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.oksteps li{counter-increment:s;display:grid;gap:4px;align-content:start;padding:14px 16px 14px 56px;position:relative;border-radius:18px;background:light-dark(#fff,rgba(255,255,255,.04))}
+.oksteps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--emerT);color:var(--bg)}
+.oksteps li span{font-size:14px;opacity:.85;line-height:1.45}
+.btn.lg{min-height:54px;padding:0 24px;font-size:17px}
+.okbar{flex-wrap:wrap}
+.fmts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:8px}
+.fmt{display:grid;gap:4px;text-align:left;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--surf);color:inherit;font:inherit;cursor:pointer;min-height:64px}
+.fmt b{display:flex;align-items:center;gap:8px;font-size:16px}
+.fmt.on{border-color:var(--emerT);background:light-dark(#EEFBF4,#0E2A1F)}
+.fmt:hover,.fmt:focus-visible{border-color:var(--emerT)}
 </style>
 </head>
 <body>
