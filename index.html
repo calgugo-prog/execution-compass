@@ -546,7 +546,7 @@ button.tc:hover{border-color:var(--uva)}
 #needdet,#wzres,.kph{scroll-margin-top:84px}
 
 /* v2: módulos de mercado y estrategia */
-@media(max-width:999px){.tdsk{display:none!important}.nav{grid-template-columns:repeat(4,minmax(0,1fr));width:min(460px,calc(100% - 24px))}.tab{min-width:0}.tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}
+@media(max-width:999px){.tdsk{display:none!important}.nav{grid-template-columns:repeat(5,minmax(0,1fr));width:min(520px,calc(100% - 16px))}.tab{min-width:0}.tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}}
 
 @media(min-width:1000px){.reqb{display:none!important}}
 .mtiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
@@ -828,6 +828,46 @@ details.more>summary,details.card>summary,.tpl details>summary{cursor:pointer;fo
 .fmt b{display:flex;align-items:center;gap:8px;font-size:16px}
 .fmt.on{border-color:var(--emerT);background:light-dark(#EEFBF4,#0E2A1F)}
 .fmt:hover,.fmt:focus-visible{border-color:var(--emerT)}
+
+/* tablero del Radar: cada título sobre su columna */
+.rboard{min-width:880px;table-layout:fixed;width:100%}
+.rboard th,.rboard td{vertical-align:top;text-align:left}
+.rboard th:nth-child(1){width:19%}.rboard th:nth-child(2){width:10%}.rboard th:nth-child(3){width:8%}.rboard th:nth-child(4){width:20%}.rboard th:nth-child(5){width:13%}.rboard th:nth-child(6){width:15%}.rboard th:nth-child(7){width:15%}.rboard td:nth-child(4){padding-right:14px}
+.pvals{min-width:max(100%,560px)}.pvals td{vertical-align:middle}.pvals input,.pvals select{min-width:96px;min-height:40px}
+.vind{display:grid;gap:4px}.vind input{min-height:40px}
+
+.phead{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 20px}
+.phead>.stack{flex:1 1 420px}
+.hcreate{flex:none;margin-top:6px}
+@media(max-width:600px){.hcreate{width:100%;justify-content:center}}
+
+/* ---- Modelo Operativo ---- */
+.opr{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.opc{display:grid;gap:6px;align-content:start;padding:16px;border-radius:18px;background:var(--surf);border:1px solid var(--line);color:inherit;text-decoration:none;position:relative}
+.opc b{display:flex;align-items:center;gap:6px;line-height:1.3}
+.opn{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--emerT);color:var(--bg)}
+a.lnkc:hover,a.lnkc:focus-visible{border-color:var(--emerT)}
+.ophases{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.oph{display:grid;gap:10px;align-content:start;padding:16px;border-radius:18px;background:var(--surf);border:1.5px solid var(--line)}
+.oph.now{border-color:var(--emerT)}.oph.ok{background:light-dark(#EEFBF4,#0E2A1F)}
+.oph .kchk{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.oph input[type=checkbox]{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--emerT)}
+.strm .grid2 .wide{grid-column:1/-1}
+.perf input{min-width:64px;width:100%;min-height:38px;text-align:right}.perf td:first-child input{text-align:left;min-width:90px}
+.perf{min-width:980px}
+/* ---- calendario por trimestre ---- */
+.clgd{display:flex;flex-wrap:wrap;gap:8px 14px}.clgd span{display:inline-flex;align-items:center;gap:6px}
+.qyear{display:grid;gap:14px}
+.qblk{display:grid;gap:10px;padding:16px;border-radius:20px;background:var(--surf);border:1px solid var(--line)}
+.qblk h3{font-size:20px}
+.qmonths{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.mcal{display:grid;gap:6px;align-content:start}.mcal>b{text-transform:capitalize}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.cw{font-size:11px;text-align:center;color:var(--mute);font-weight:700;text-transform:uppercase}
+.cd{display:grid;place-items:center;aspect-ratio:1/1;border-radius:8px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.cd.e{visibility:hidden}.cd.s{font-weight:800;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.qlist ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.qlist li{display:flex;gap:8px;align-items:flex-start}.qlist .sw{flex:none;margin-top:3px}
+.tab .ts{display:none}@media(max-width:999px){.tab .tl{display:none}.tab .ts{display:inline}.tab span{font-size:11.5px}}
 </style>
 </head>
 <body>
