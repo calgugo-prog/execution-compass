@@ -140,7 +140,7 @@ const ic=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="no
 const fwById=id=>DC.FW.find(f=>f.id===id);
 const bById=id=>DC.B.find(b=>b.id===id);
 /* ===== shell ===== */
-const TABS=[["inicio","home",x("Inicio","Home")],["modelo","kanban",x("Modelo operativo","Operating model"),x("Modelo","Model")],["portafolio","layers",x("Portafolio","Portfolio")],["okrs","okr","OKRs"],["seguimiento","pulse",x("Seguimiento","Tracking"),x("Radar","Radar")],["biblioteca","book",x("Biblioteca","Library")],["solicitar","send",x("Solicitar","Request")]];
+const TABS=[["inicio","home",x("Inicio","Home")],["modelo","kanban",x("Modelo operativo","Operating model"),x("Modelo","Model")],["portafolio","layers",x("Portafolio","Portfolio")],["okrs","okr","OKRs"],["seguimiento","pulse",x("Seguimiento","Tracking"),x("Radar","Radar")],["biblioteca","book",x("Biblioteca","Library")],["solicitar","send",x("Pedir asesoría","Request advice")]];
 const TABOF={modelo:"modelo",flujos:"modelo",roles:"modelo",opperf:"modelo",inicio:"inicio",diagnostico:"inicio",portafolio:"portafolio",ficha:"portafolio",priorizar:"portafolio",ciclo:"portafolio",okrs:"okrs",okrguia:"okrs",seguimiento:"seguimiento",checkins:"seguimiento",post:"seguimiento",gobierno:"seguimiento",solicitar:"solicitar",pedir:"solicitar",biblioteca:"biblioteca",tendencias:"biblioteca",sesgos:"biblioteca",porque:"biblioteca"};
 const HUBS={
  modelo:[["modelo",x("Ruta","Path")],["flujos",x("Flujos y equipos","Streams and teams")],["roles",x("Roles y cadencia","Roles and cadence")],["opperf",x("Performance","Performance")]],
@@ -161,7 +161,7 @@ function shell(r){
  const ini=esc((S.name||"").trim().slice(0,1).toUpperCase()||"·");
  $("#top").innerHTML=`<a class="brand" href="#inicio" aria-label="${esc(x("Execution Compass: volver al inicio","Execution Compass: back to home"))}">${logo(32)}<span>Execution Compass</span></a>
  <a class="ib reqb" href="#biblioteca" aria-label="${esc(x("Biblioteca","Library"))}"${TABOF[route()]==="biblioteca"?' aria-current="page"':""}>${ic("book",20)}</a>
- <a class="ib reqb" href="#solicitar" aria-label="${esc(x("Solicitar acompañamiento","Request support"))}">${ic("send",20)}</a>
+ <a class="ib reqb" href="#solicitar" aria-label="${esc(x("Pedir asesoría","Request advice"))}">${ic("send",20)}</a>
  <button class="ib" data-act="search" aria-label="${esc(x("Buscar","Search"))}">${ic("search",20)}</button>
  <div class="lang" role="group" aria-label="${esc(x("Idioma","Language"))}"><span class="lgl" aria-hidden="true">${GLOBE}</span><button data-act="lang" data-v="es" aria-pressed="${LANG==="es"}" lang="es" aria-label="Español"><span class="ls">ES</span><span class="lf">Español</span></button><button data-act="lang" data-v="en" aria-pressed="${LANG==="en"}" lang="en" aria-label="English"><span class="ls">EN</span><span class="lf">English</span></button></div>
  <a class="av" href="#ajustes" aria-label="${esc(x("Perfil y ajustes","Profile and settings"))}">${ini}</a>`;
@@ -234,7 +234,7 @@ function compassArt(sel,interactive=true){
  const i="ca"+(++artN),cx=200,cy=150,PR=modProg();
  const pt=(r,a)=>[+(cx+r*Math.sin(a*Math.PI/180)).toFixed(1),+(cy-r*Math.cos(a*Math.PI/180)).toFixed(1)];
  const wedge=(r1,r2,a0,a1)=>{const [x1,y1]=pt(r2,a0),[x2,y2]=pt(r2,a1),[x3,y3]=pt(r1,a1),[x4,y4]=pt(r1,a0),l=a1-a0>180?1:0;return `M${x1} ${y1}A${r2} ${r2} 0 ${l} 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 ${l} 0 ${x4} ${y4}Z`};
- const M=[["pri",0,x("Priorizar","Prioritize"),"priorizar","layers"],["com",90,x("Comprometer","Commit"),"okrs","target"],["eje",180,x("Ejecutar","Execute"),"seguimiento","radar"],["gov",270,x("Gobierno","Governance"),"gobierno","cal"]];
+ const M=[["pri",0,x("Priorizar","Prioritize"),"priorizar","layers"],["com",90,x("Comprometer","Commit"),"okrs","okr"],["eje",180,x("Ejecutar","Execute"),"seguimiento","pulse"],["gov",270,x("Gobierno","Governance"),"gobierno","cal"]];
  const tgt=sel&&MODC[sel]?sel:(["pri","com","eje","gov"].find(k=>PR[k]<1)||"eje");const ta=M.find(m=>m[0]===tgt)[1];
  const R1=52,R2=104;const pc=v=>Math.round(v*100)+"%";
  const lbl=(a,ico,t2,on)=>{const [lx,ly]=pt(78,a);const c=on?"#03130C":"#EFFFD6";return `<g transform="translate(${lx-13} ${ly-(t2?24:13)}) scale(1.08)" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${P[ico]}</g>${t2?`<text x="${lx}" y="${ly+16}" text-anchor="middle" font-size="12" font-weight="800" fill="${c}" font-family="Inter Tight,Inter,sans-serif">${esc(t2)}</text>`:""}`};
@@ -321,7 +321,7 @@ function authorStrip(){return advisorCard(false)}
 function diagCalc(){const a=DC.DIAG.q.map((_,k)=>+S.diag["a"+k]||0),n=a.filter(Boolean).length;if(!n)return{n:0,a};const avg=a.filter(Boolean).reduce((s,v)=>s+v,0)/n,lv=DC.DIAG.lv.findIndex(l=>avg<=l.r[1]+.049);const gaps=a.map((v,k)=>({v,k})).filter(o=>o.v).sort((p,q)=>p.v-q.v).slice(0,2);return{n,a,avg,lv:lv<0?3:lv,gaps}}
 VIEWS.inicio=function(){
  const I=S.inits,R=prioCalc(),post=I.filter(isPost),O=S.okrs,L=okrLights(),D=diagCalc();
- const qa=[["portafolio","layers",x("Iniciativas","Initiatives")],["priorizar","scales",x("Priorizar","Prioritize")],["okrs","target",x("OKRs","OKRs")],["seguimiento","radar",x("Radar","Radar")],["checkins","check",x("Check-in","Check-in")],["gobierno","cal",x("Calendario","Calendar")],["ciclo","route",x("Ciclo AUP","AUP cycle")],["diagnostico","compass",x("Diagnóstico","Diagnosis")],["biblioteca","book",x("Biblioteca","Library")],["pedir","send",x("Pedir asesoría","Request advice")]];
+ const qa=[["portafolio","layers",x("Iniciativas","Initiatives")],["priorizar","scales",x("Priorizar","Prioritize")],["okrs","okr",x("OKRs","OKRs")],["seguimiento","pulse",x("Radar","Radar")],["checkins","check",x("Check-in","Check-in")],["gobierno","cal",x("Calendario","Calendar")],["ciclo","route",x("Ciclo AUP","AUP cycle")],["diagnostico","compass",x("Diagnóstico","Diagnosis")],["biblioteca","book",x("Biblioteca","Library")],["pedir","send",x("Pedir asesoría","Request advice")]];
  const kpi=(n,l,c)=>`<div class="ekpi"><b${c?` style="color:${c}"`:""}>${n}</b><span>${esc(l)}</span></div>`;
  const hero=I.length?`<section class="g g-vio stack"><div class="row sp"><span class="tag tagw">${esc(orgName())}</span>${S.org.q?`<span class="tag tagw">${esc(S.org.q)}</span>`:""}</div><h2 style="font-size:28px">${esc(x("Tu ejecución hoy","Your execution today"))}</h2>
   <div class="ekpis">${kpi(I.length,x("iniciativas","initiatives"))}${kpi(R.rows.filter(r=>r.dec==="apr"||r.dec==="obl").length,x("entran en el ranking","fit in the ranking"))}${kpi(post.length,x("en ejecución o después","in execution or later"))}${kpi(O.length,"OKRs")}${kpi(L.red,x("KRs en rojo","red KRs"))}</div>
@@ -354,8 +354,8 @@ VIEWS.diagnostico=function(){const D=diagCalc(),Q=DC.DIAG;
  :`<section class="card stack"><h3>${esc(x("Tu resultado aparecerá aquí","Your result will show here"))}</h3><p class="small muted">${esc(x("Responde con honestidad: lo que pasa hoy, no lo que debería pasar.","Answer honestly: what happens today, not what should happen."))}</p></section>`}
  ${D.n?`<button class="btn sm ow" data-act="diagclear" style="width:max-content">${esc(x("Volver a empezar","Start over"))}</button>`:""}</aside></div>`};
 function onboarding(){if(SHEET||$("#onbs"))return;const A=DC.AUTHOR;
- const steps=[["layers",DC.STEPS.pri.n,DC.STEPS.pri.s],["target",DC.STEPS.com.n,DC.STEPS.com.s],["radar",DC.STEPS.eje.n,x("Radar y valor","Radar and value")]];
- const feats=[["scales",x("Ranking máx–mín y línea de corte","Min–max ranking and cut line")],["check",x("OKRs con revisión de calidad","OKRs with quality review")],["radar",x("Radar con semáforo calculado","Radar with calculated lights")],["cal",x("Calendario por trimestre y descargas en Word, Excel o PDF","Quarterly calendar and Word, Excel or PDF downloads")]];
+ const steps=[["layers",DC.STEPS.pri.n,DC.STEPS.pri.s],["okr",DC.STEPS.com.n,DC.STEPS.com.s],["pulse",DC.STEPS.eje.n,x("Radar y valor","Radar and value")]];
+ const feats=[["scales",x("Ranking máx–mín y línea de corte","Min–max ranking and cut line")],["check",x("OKRs con revisión de calidad","OKRs with quality review")],["pulse",x("Radar con semáforo calculado","Radar with calculated lights")],["cal",x("Calendario por trimestre y descargas en Word, Excel o PDF","Quarterly calendar and Word, Excel or PDF downloads")]];
  openSheet(`<div id="onbs" class="ecob"><div class="onbhero"><div class="onbtop"><span class="onbpill">${ic("compass",14)} ${esc(x("El Sur de la brújula Compass","The South of the Compass family"))}</span><button class="ib onbx" data-act="onbskip" aria-label="${esc(x("Cerrar","Close"))}">${ic("x",20)}</button></div>
  <div class="onbart">${compassArt("",false)}</div>
  <h2 class="onbt">Execution Compass</h2><p class="onbs">${esc(x("Prioriza, comprométete y ejecuta.","Prioritize, commit and execute."))} <span>${esc(x("Del portafolio al valor medido.","From portfolio to measured value."))}</span></p>
