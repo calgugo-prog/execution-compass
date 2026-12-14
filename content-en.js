@@ -49,7 +49,7 @@ DC.CATS={reg:T("Regulatorio","Regulatory"),efi:T("Eficiencia interna","Internal 
 DC.ST_PRE=[["bor",T("Borrador","Draft")],["dev",T("Devuelta al área","Returned to area")],["rest",T("Revisión de estrategia","Strategy review")],["rfin",T("Revisión de finanzas","Finance review")],["lista",T("Lista para el foro","Ready for the forum")],["aup",T("En el foro AUP","At the AUP forum")],["back",T("En espera (backlog)","Waiting (backlog)")]];
 DC.ST_POST=[["ini",T("Por iniciar","To start")],["pla",T("En planificación","Planning")],["eje",T("En ejecución","In progress")],["imp",T("Implementación (pruebas)","Implementation (testing)")],["prod",T("En producción","In production")],["mon",T("Monitoreo post-implementación","Post-launch monitoring")],["cer",T("Cerrada con valor medido","Closed with measured value")]];
 DC.VARLIB=[
- {id:"rev",n:T("Ingresos o ahorros anuales","Annual revenue or savings"),dir:"benefit",type:"number",u:T("miles de $ al año","$ thousands a year"),f:"rev"},
+ {id:"rev",n:T("Ingresos o ahorros anuales","Annual revenue or savings"),dir:"benefit",type:"number",u:"$",f:"rev"},
  {id:"ms",n:T("Métricas de éxito (0–5)","Success metrics (0–5)"),dir:"benefit",type:"number",u:"0–5",f:"ms"},
  {id:"cost",n:T("Costo","Cost"),dir:"cost",type:"number",u:"$",f:"cost"},
  {id:"hh",n:T("Esfuerzo (horas hombre)","Effort (person-hours)"),dir:"cost",type:"number",u:T("horas","hours"),f:"hh"},
@@ -61,7 +61,7 @@ DC.VARLIB=[
  {id:"efi",n:T("Impacto en eficiencia","Efficiency impact"),dir:"benefit",type:"scale5",s1:T("No ahorra tiempo ni procesos","Saves no time or steps"),s5:T("Elimina trabajo manual a gran escala","Removes manual work at scale")},
  {id:"dep",n:T("Dependencias","Dependencies"),dir:"cost",type:"scale5",s1:T("Ninguna","None"),s5:T("Depende de muchos equipos o terceros","Depends on many teams or third parties")},
  {id:"conf",n:T("Confianza en la estimación","Estimate confidence"),dir:"benefit",type:"scale5",s1:T("Cifra adivinada","A guess"),s5:T("Validada con datos y pruebas","Validated with data and tests")}];
-DC.SUGW=[["rev",40],["cost",30],["hh",20],["wk",10]];
+DC.SUGW=[["rev",40],["ali",30],["cost",20],["hh",10]];
 DC.MSRUB=[T("Medible y con fuente de datos","Measurable, with a data source"),T("Con línea base","With a baseline"),T("Con meta y plazo","With target and deadline"),T("Vinculada a un OKR de 1° nivel","Tied to a first-level OKR"),T("Impacto directo de la iniciativa","Direct impact of the initiative")];
 DC.QUAD=[T("Ganancias rápidas","Quick wins"),T("Apuestas","Big bets"),T("Relleno","Fill-ins"),T("Evitar","Avoid")];
 
