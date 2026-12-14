@@ -329,7 +329,7 @@ VIEWS.inicio=function(){
   :`<a class="g g-sun row nw" href="#diagnostico" style="text-decoration:none;gap:16px"><span class="dlv">${ic("compass",26)}</span><span class="stack" style="gap:2px;flex:1"><b style="font-size:20px">${esc(x("¿Por dónde empiezo?","Where do I start?"))}</b><span class="small">${esc(x("Ocho afirmaciones, dos minutos: tu nivel de madurez, tus brechas y la ruta.","Eight statements, two minutes: your maturity level, your gaps and the route."))}</span></span>${ic("chev")}</a>`;
  return `<section class="stack l" style="padding-top:8px">
   <div><h1 class="hello">${esc(x("¡Hola","Hi"))}${S.name?", "+esc(S.name):""}!</h1><p class="muted" style="font-size:18px;margin-top:6px">${esc(x("¿Cómo lo hacemos realidad?","How do we make it happen?"))}</p></div>
-  <button class="sbar" data-act="search" aria-label="${esc(x("Buscar","Search"))}">${ic("search",22)}<span>${esc(x("Buscar iniciativas, OKRs, sesiones…","Search initiatives, OKRs, sessions…"))}</span><span class="now">${DC.CYC.length} ${esc(x("sesiones","sessions"))} · ${DC.FW.length} ${esc(x("marcos","frameworks"))}</span></button>
+  <button class="sbar" data-act="search" aria-label="${esc(x("Buscar","Search"))}">${ic("search",22)}<span>${esc(x("Buscar iniciativas, OKRs, sesiones…","Search initiatives, OKRs, sessions…"))}</span></button>
   <nav class="qas" aria-label="${esc(x("Accesos rápidos","Quick actions"))}">${qa.map(q=>`<a class="qa" href="#${q[0]}"><span class="ci">${ic(q[1])}</span>${esc(q[2])}</a>`).join("")}</nav>
  </section>
  ${!S.path?`<section class="stack"><h2>${esc(x("¿Qué te trae hoy?","What brings you here today?"))}</h2>${pathPicker()}</section>`:""}
