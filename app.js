@@ -109,6 +109,7 @@ let logoN=0;
 const logo=(sz=32)=>{const g="lg"+(++logoN);return `<svg viewBox="0 0 64 64" width="${sz}" height="${sz}" aria-hidden="true"><defs>${birdDefs(g)}<linearGradient id="${g}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E3324"/><stop offset="1" stop-color="#03130C"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#${g}b)"/><circle cx="32" cy="31" r="25" fill="none" stroke="#D9FFE9" stroke-opacity=".16"/><path d="M57 31h-3M7 31h3M32 6v3" stroke="#D9FFE9" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"/><g transform="translate(8.5 4) scale(.47)">${bird(g,"#0A5A3A",g+"w")}</g><path d="M32 61l2-4.6L32 52l-2 4.4z" fill="#FFC857"/><path d="M27.5 56.4L32 57.8l4.5-1.4L32 55z" fill="#FFC857" opacity=".75"/></svg>`};
 const P={
  up:'<path d="M12 19V5M5 12l7-7 7 7"/>',down:'<path d="M12 5v14M19 12l-7 7-7-7"/>',eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>',
+ okr:'<path d="M20.5 10.5A9 9 0 1 1 13.5 3.1"/><path d="M16.6 8.4A5 5 0 1 1 15.4 7.1"/><path d="M12 12l8-8M16 4h4v4"/>',pulse:'<path d="M3 12h4l2.5-6 5 12 2.5-6h4"/>',
  radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/><path d="M12 12l6.4-6.4"/>',
  kanban:'<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/>',
  zap:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
@@ -139,7 +140,7 @@ const ic=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="no
 const fwById=id=>DC.FW.find(f=>f.id===id);
 const bById=id=>DC.B.find(b=>b.id===id);
 /* ===== shell ===== */
-const TABS=[["inicio","home",x("Inicio","Home")],["modelo","kanban",x("Modelo operativo","Operating model"),x("Modelo","Model")],["portafolio","layers",x("Portafolio","Portfolio")],["okrs","target","OKRs"],["seguimiento","radar",x("Seguimiento","Tracking"),x("Radar","Radar")],["biblioteca","book",x("Biblioteca","Library")],["solicitar","send",x("Solicitar","Request")]];
+const TABS=[["inicio","home",x("Inicio","Home")],["modelo","kanban",x("Modelo operativo","Operating model"),x("Modelo","Model")],["portafolio","layers",x("Portafolio","Portfolio")],["okrs","okr","OKRs"],["seguimiento","pulse",x("Seguimiento","Tracking"),x("Radar","Radar")],["biblioteca","book",x("Biblioteca","Library")],["solicitar","send",x("Solicitar","Request")]];
 const TABOF={modelo:"modelo",flujos:"modelo",roles:"modelo",opperf:"modelo",inicio:"inicio",diagnostico:"inicio",portafolio:"portafolio",ficha:"portafolio",priorizar:"portafolio",ciclo:"portafolio",okrs:"okrs",okrguia:"okrs",seguimiento:"seguimiento",checkins:"seguimiento",post:"seguimiento",gobierno:"seguimiento",solicitar:"solicitar",pedir:"solicitar",biblioteca:"biblioteca",tendencias:"biblioteca",sesgos:"biblioteca",porque:"biblioteca"};
 const HUBS={
  modelo:[["modelo",x("Ruta","Path")],["flujos",x("Flujos y equipos","Streams and teams")],["roles",x("Roles y cadencia","Roles and cadence")],["opperf",x("Performance","Performance")]],
