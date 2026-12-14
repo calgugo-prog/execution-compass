@@ -15,9 +15,10 @@ function load(){var o={};try{o=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}c
 function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
 
 var CSS=[
-/* botón de perfil: avatar con silueta (patrón universal), o tu inicial si escribiste tu nombre */
-".av{position:relative;overflow:hidden;transition:box-shadow .15s ease}",
-".av .avp{width:100%;height:100%;display:block;color:#000;opacity:.62}",
+/* botón de perfil: avatar plano de dos tonos con los colores de cada app (o tu inicial) */
+".av{position:relative;overflow:hidden;transition:box-shadow .15s ease,transform .15s ease}",
+".av .avp{width:100%;height:100%;display:block}",
+".av.ava{background:transparent!important}",
 ".av .avi{font-size:18px;line-height:1}",
 "@media (hover:hover){.av:hover{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}}",
 ".av:focus-visible{outline:none;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}",
@@ -72,16 +73,19 @@ function apply(){var h=document.documentElement;
  var m=document.querySelector('meta[name="theme-color"]');if(m&&P.th!=="auto"){m.setAttribute("content",P.th==="dark"?"#000000":"#ffffff")}}
 
 var IC={
- person:'<svg class="avp" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="17.5" r="7" fill="currentColor"/><path d="M8.5 44c0-8.4 6-13.5 13.5-13.5S35.5 35.6 35.5 44z" fill="currentColor"/></svg>',
  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
  auto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>',
  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
 };
+var PAL={Execution:["#174A35","#0B2B1F","#C5F04A","#9ED12E"],Strategy:["#5A1626","#2E0A12","#FF7A6B","#E0483C"],Data:["#1E2C72","#0B1440","#38DDF2","#14B4D0"],Research:["#333333","#161616","#FFC629","#F0A417"]};
+function pal(){var t=document.title||"";for(var k in PAL)if(t.indexOf(k)>-1)return PAL[k];return PAL.Execution}
+function person(){var c=pal();return '<svg class="avp" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="'+c[0]+'"/><path d="M22 0a22 22 0 0 1 0 44z" fill="'+c[1]+'"/><path d="M5 46c0-11 7.6-19.5 17-19.5S39 35 39 46z" fill="'+c[2]+'"/><path d="M22 26.5c9.4 0 17 8.5 17 19.5H22z" fill="'+c[3]+'"/><circle cx="22" cy="16.5" r="8.5" fill="#FFD6BF"/><path d="M22 8a8.5 8.5 0 0 1 0 17z" fill="#F7B39A"/></svg>'}
+function initial(ch){var c=pal();return '<svg class="avp" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="'+c[0]+'"/><path d="M22 0a22 22 0 0 1 0 44z" fill="'+c[1]+'"/><text x="22" y="22" dy=".35em" text-anchor="middle" font-family="Inter Tight,Inter,system-ui,sans-serif" font-weight="700" font-size="19" fill="'+c[2]+'">'+e(ch)+'</text></svg>'}
 function e(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 
 function av(name){var n=String(name||"").trim();var ini=n?n.slice(0,1).toUpperCase():"";
- return (ini?'<span class="avi">'+e(ini)+'</span>':IC.person)}
+ return ini?initial(ini):person()}
 
 function section(lang){var en=String(lang||document.documentElement.lang||"es").slice(0,2)==="en";var t=function(a,b){return en?b:a};
  var seg=function(k,opts,cls){return '<div class="ca-seg'+(cls?" "+cls:"")+'" role="group">'+opts.map(function(o){return '<button type="button" data-a11y="'+k+'" data-v="'+o[0]+'" aria-pressed="'+(String(P[k])===String(o[0]))+'"'+(o[3]?' aria-label="'+e(o[3])+'"':'')+(o[4]?' style="'+o[4]+'"':'')+'>'+(o[2]||"")+e(o[1])+'</button>'}).join("")+'</div>'};
@@ -138,7 +142,7 @@ const today=()=>new Date().toLocaleDateString(DC.LOCALE,{year:"numeric",month:"l
 /* ---- estado ---- */
 const DEFORG=()=>({name:"",start:"",sprint:"2",day:"2",com:0,rit:0,cap:"2500",wip:"5",q:""});
 const DEFMODEL=()=>({n:"",vars:DC.SUGW.map(([id,w])=>({id,w}))});
-const DEF=()=>({v:1,m2:1,demo:"",name:"",path:"",onb:0,ck:{},sub:{},recent:[],sent:[],ts:0,org:DEFORG(),model:DEFMODEL(),inits:[],okrs:[],diag:{},radar:{items:[],agr:[],date:""},req:{},opm:{streams:[],perf:[]}});
+const DEF=()=>({v:1,m2:1,m3:1,demo:"",name:"",path:"",onb:0,ck:{},sub:{},recent:[],sent:[],ts:0,org:DEFORG(),model:DEFMODEL(),inits:[],okrs:[],diag:{},radar:{items:[],agr:[],date:""},req:{},opm:{streams:[],perf:[]}});
 const SAFEK=/^(?!__proto__$|constructor$|prototype$)[A-Za-z0-9_-]{1,40}$/;
 function flat(o,max=3000){const r={};if(!o||typeof o!=="object"||Array.isArray(o))return r;for(const k of Object.keys(o)){if(!SAFEK.test(k))continue;const v=o[k];if(typeof v==="string")r[k]=cut(v,max);else if(typeof v==="number"&&Number.isFinite(v))r[k]=v;else if(typeof v==="boolean")r[k]=v}return r}
 const okId=v=>typeof v==="string"&&/^[a-z0-9]{3,10}$/.test(v);
@@ -173,7 +177,15 @@ function sanitize(src){
  if(Array.isArray(src.sent))d.sent=src.sent.slice(0,10).map(s=>flat(s,200));
  if(!src.m2){const mv=d.model&&d.model.vars;if(Array.isArray(mv)){const k=mv.findIndex(z=>z.id==="ms");if(k>-1&&!mv.some(z=>z.id==="ali"))mv[k]={id:"ali",w:mv[k].w}}
   d.inits.forEach(i=>{const r=num(i.rev);if(Number.isFinite(r)&&r>0&&r<100000)i.rev=String(Math.round(r*1000))})}
- d.m2=1;return d;
+ /* el ejemplo de banco que antes se cargaba en tus propios datos se retira: hoy los ejemplos son temporales */
+ if(!src.m3&&!d.demo){const LI=["Proyecto A · Onboarding 100 % digital","Project A · 100% digital onboarding","Proyecto B · Firma electrónica","Project B · E-signature","Proyecto C · Tablero de cobranza","Project C · Collections dashboard","Proyecto D · Motor de crédito","Project D · Credit engine","Proyecto E · Portal de proveedores","Project E · Supplier portal","Proyecto F · Programa de lealtad","Project F · Loyalty program","Ley de protección de datos · ajustes","Data protection law · updates","App de pagos móviles","Mobile payments app","Automatización de conciliaciones","Reconciliation automation","Nuevo sitio de tarjetas","New cards website"],
+  LO=["Ser el banco más fácil para abrir y usar una cuenta","Be the easiest bank to open and use an account","Operar con más eficiencia sin perder calidad","Operate more efficiently without losing quality","Que abrir una cuenta desde el celular sea rápido y sin papel","Make opening an account on a phone fast and paperless"],
+  LA=["Firmar contrato con el proveedor de QR","Sign the contract with the QR vendor"];
+  const gone=new Set(d.inits.filter(i=>LI.includes(i.n)).map(i=>i.id));
+  if(gone.size){d.inits=d.inits.filter(i=>!gone.has(i.id));if(d.radar){d.radar.items=(d.radar.items||[]).filter(z=>!gone.has(z.ini));d.radar.agr=(d.radar.agr||[]).filter(z=>!LA.includes(z.t))}}
+  const og=new Set(d.okrs.filter(o=>LO.includes(o.o)).map(o=>o.id));
+  if(og.size){d.okrs=d.okrs.filter(o=>!og.has(o.id));d.okrs.forEach(o=>{if(og.has(o.par))o.par=""});d.inits.forEach(i=>{if(og.has(i.okr))i.okr=""})}}
+ d.m2=1;d.m3=1;return d;
 }
 let S=DEF();
 try{const l=localStorage.getItem(LK);if(l)S=sanitize(JSON.parse(l))}catch(e){}
