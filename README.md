@@ -12,3 +12,6 @@ El Sur de la brújula Compass: **prioriza tu portafolio con criterios claros, co
 **Diseño y desarrollo:** Carlos Gutiérrez · [LinkedIn](https://www.linkedin.com/in/calgugo/)
 
 Web: https://calgugo-prog.github.io/execution-compass/ · English: https://calgugo-prog.github.io/execution-compass/en/
+
+**Contacto / Contact:** meridianom24@gmail.com · [Compass by Meridiano 24](https://calgugo-prog.github.io/meridiano24/)
+
